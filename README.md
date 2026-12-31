@@ -1,31 +1,27 @@
-# Beginner Treasure Hunt Game
+# Treasure Hunt Adventure
 
-This is a small Java console game based on the attached Treasure Hunt Adventure project brief.
+A beginner-friendly Java game with a simple window and clickable buttons. You do not need to type game commands.
 
-## Run it
+## Start the game
 
-You need a Java Development Kit (JDK). Save `TreasureHuntGame.java`, open a terminal in that folder, then run:
-
-```text
-javac TreasureHuntGame.java
-java TreasureHuntGame
-```
+Open `TreasureHuntGame.java` in a Java editor such as BlueJ, IntelliJ IDEA, Eclipse, or VS Code with Java support. Use the editor's **Run** button for `TreasureHuntGame`. The game opens in its own window.
 
 ## Play
 
-- Use `W` to move up, `A` to move left, `S` to move down, and `D` to move right.
-- Explore the 5 by 5 map. `?` means unexplored, `.` means visited and empty, and letters show revealed items.
+- Click **Up**, **Left**, **Down**, and **Right** to move around the 5 by 5 map.
+- `?` is an unexplored square. `P` is your position. Other letters show items you have found.
 - Find the key (`K`) before reaching the treasure (`$`) in the bottom-right corner.
-- Coins add 10, a snake removes 20 health, a trap removes 10 health, and a health potion restores 20 (up to 100).
-- A shield blocks one snake attack. The game ends when health reaches zero or the treasure is unlocked.
+- Coins (`C`) add 10. A snake (`S`) removes 20 health. A trap (`T`) removes 10 health.
+- A potion (`H`) restores up to 20 health. A shield (`D`) blocks one snake attack. A clue (`L`) gives a hint.
+- The game ends when you unlock the treasure or your health reaches zero.
 
-## Where to look in the code
+## How the code is organized
 
-- `Game` starts the game and reads keyboard input.
-- `Player` stores health, coins, keys, shield, and position.
-- `GameMap` holds the 5 by 5 grid and displays explored spaces.
-- `GameItem` is the parent class. `Coin`, `Snake`, `Trap`, `Key`, `HealthPotion`, `Shield`, `Clue`, and `Treasure` are child classes.
-- `GameManager` checks moves and the win and game-over conditions.
+- `Game` creates the window, map buttons, and movement buttons.
+- `Player` stores your health, coins, key, shield, and position.
+- `GameMap` stores the 5 by 5 board and its items.
+- `GameItem` is the parent class for the different items.
+- `GameManager` checks movement and the rules for winning or losing.
 
-The game uses inheritance for item types, methods to change player state, and `instanceof` to check when the player reaches the treasure. All classes are kept in one source file to make the first run simple.
+The item classes are kept in the same file as the main class so it is easy to open the project and press **Run**.
 
